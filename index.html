@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LifeScore Pro | Quantifique sua Performance Real</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'teal-brand': '#4EA8B1',
+                        'charcoal': '#1A1A1A',
+                        'bg-light': '#FDFDFD'
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply antialiased text-charcoal bg-bg-light; }
+        }
+        .glass { @apply bg-white/70 backdrop-blur-2xl border border-white/40; }
+        .text-gradient { @apply bg-clip-text text-transparent bg-gradient-to-r from-charcoal to-teal-brand; }
+        .hero-gradient { background: radial-gradient(circle at 50% 50%, rgba(78, 168, 177, 0.08) 0%, transparent 70%); }
+        
+        .fade-up { animation: fadeUp 1s cubic-bezier(0.19, 1, 0.22, 1) forwards; opacity: 0; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pillar-card { @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-brand/10; }
+    </style>
+</head>
+<body>
+
+    <!-- Navegação -->
+    <nav class="fixed top-0 w-full z-[100] px-6 py-8">
+        <div class="max-w-6xl mx-auto flex justify-between items-center glass px-8 py-4 rounded-[32px] shadow-sm">
+            <div class="flex items-center gap-2">
+                <span class="text-xl font-extrabold tracking-tighter">LifeScore<span class="text-teal-brand text-2xl">.</span></span>
+            </div>
+            <div class="hidden md:flex gap-10 text-[10px] font-black uppercase tracking-widest text-charcoal/60">
+                <a href="#metodo" class="hover:text-teal-brand transition-colors">Método</a>
+                <a href="#pilares" class="hover:text-teal-brand transition-colors">Os Pilares</a>
+                <a href="#preco" class="hover:text-teal-brand transition-colors">Preço</a>
+            </div>
+            <a href="https://nadrjmv.github.io/lifescore/" class="bg-charcoal text-white px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all">Começar Agora</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-32 pb-20 hero-gradient px-6 overflow-hidden">
+        <div class="max-w-4xl text-center z-10">
+            <span class="fade-up inline-block px-4 py-1.5 rounded-full border border-teal-brand/20 text-teal-brand text-[10px] font-black uppercase tracking-[0.3em] mb-8" style="animation-delay: 0.1s">Performance Humana Quantificada</span>
+            <h1 class="fade-up text-[48px] md:text-[84px] font-extrabold leading-[0.95] tracking-tighter mb-10" style="animation-delay: 0.3s">
+                A nota real da sua vida <br class="hidden md:block"/> num <span class="text-teal-brand">dashboard</span>.
+            </h1>
+            <p class="fade-up text-lg md:text-xl text-charcoal/60 max-w-2xl mx-auto mb-12 font-medium leading-relaxed" style="animation-delay: 0.5s">
+                Pare de "achar" que sua semana foi boa. O LifeScore Pro analisa sua Saúde, Foco, Finanças e Social para te dar uma métrica de 0 a 100 baseada em dados reais.
+            </p>
+            <div class="fade-up flex flex-col md:flex-row gap-4 justify-center" style="animation-delay: 0.7s">
+                <a href="https://nadrjmv.github.io/lifescore" class="bg-teal-brand text-white px-12 py-6 rounded-[32px] text-sm font-black uppercase tracking-widest shadow-2xl shadow-teal-brand/30 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-3">
+                    Medir minha nota hoje <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mockup Visual de fundo/decorativo -->
+        <div class="fade-up relative mt-20 w-full max-w-5xl" style="animation-delay: 0.9s">
+            <div class="glass rounded-[48px] p-4 shadow-2xl relative z-10">
+                <div class="bg-[#fcfcfc] rounded-[40px] aspect-[16/9] md:aspect-[21/9] flex items-center justify-center overflow-hidden border border-gray-100">
+                    <!-- Representação visual do score central do app -->
+                    <div class="flex flex-col items-center">
+                        <span class="text-[120px] md:text-[180px] font-black text-teal-brand leading-none tracking-tighter">84</span>
+                        <p class="text-charcoal/20 font-black uppercase tracking-[0.5em] -mt-4 text-[10px]">Global Score Index</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Elementos flutuantes (Blur blobs) -->
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-teal-brand/20 rounded-full blur-[100px]"></div>
+            <div class="absolute -bottom-20 -right-20 w-60 h-60 bg-blue-500/10 rounded-full blur-[100px]"></div>
+        </div>
+    </section>
+
+    <!-- Método -->
+    <section id="metodo" class="py-32 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div>
+                    <h2 class="text-[42px] font-extrabold leading-tight tracking-tighter mb-8 text-charcoal">Você não gerencia <br/>o que não mede.</h2>
+                    <div class="space-y-10">
+                        <div class="flex gap-6">
+                            <div class="size-14 rounded-3xl bg-teal-brand/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-teal-brand text-3xl">analytics</span></div>
+                            <div>
+                                <h4 class="font-black text-sm uppercase tracking-widest mb-2">Análise de Erosão</h4>
+                                <p class="text-charcoal/50 leading-relaxed">Nossa mecânica de "Decay" pune a inatividade. Se você parar de cuidar de um pilar, sua nota cai em tempo real. O LifeScore não aceita zona de conforto.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="size-14 rounded-3xl bg-blue-500/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-blue-500 text-3xl">insights</span></div>
+                            <div>
+                                <h4 class="font-black text-sm uppercase tracking-widest mb-2">Projeção de 180 Dias</h4>
+                                <p class="text-charcoal/50 leading-relaxed">Onde você estará daqui a 6 meses se continuar com os hábitos de hoje? Nós calculamos seu destino com base no seu histórico atual.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass p-12 rounded-[56px] shadow-xl">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center"><span class="text-[10px] font-black uppercase text-charcoal/40">Foco Profissional</span><span class="text-teal-brand font-black">92%</span></div>
+                        <div class="h-2 w-full bg-gray-50 rounded-full overflow-hidden"><div class="h-full bg-teal-brand" style="width: 92%"></div></div>
+                        <div class="flex justify-between items-center pt-6"><span class="text-[10px] font-black uppercase text-charcoal/40">Saúde Biológica</span><span class="text-teal-brand font-black">45%</span></div>
+                        <div class="h-2 w-full bg-gray-50 rounded-full overflow-hidden"><div class="h-full bg-amber-500" style="width: 45%"></div></div>
+                        <div class="mt-10 p-6 rounded-3xl bg-charcoal text-white">
+                            <p class="text-[10px] font-black uppercase text-white/40 tracking-widest mb-2">Insight de IA</p>
+                            <p class="text-xs font-bold leading-relaxed">"Sua produtividade está alta, mas sua base de saúde está em risco. Probabilidade de Burnout: 74%."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilares -->
+    <section id="pilares" class="py-32 bg-charcoal text-white rounded-[64px] mx-4 px-6 overflow-hidden">
+        <div class="max-w-6xl mx-auto text-center mb-24">
+            <span class="text-teal-brand text-[10px] font-black uppercase tracking-[0.4em] mb-4 inline-block">Equilíbrio de Alta Performance</span>
+            <h2 class="text-[42px] md:text-[64px] font-extrabold tracking-tighter leading-none">Os 4 Pilares do Sucesso.</h2>
+        </div>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <!-- Saúde -->
+            <div class="pillar-card p-10 bg-white/5 border border-white/10 rounded-[48px] text-center">
+                <span class="material-symbols-outlined text-teal-brand text-5xl mb-6" style="font-variation-settings:'FILL' 1">favorite</span>
+                <h3 class="text-xl font-black mb-4">Saúde</h3>
+                <p class="text-white/40 text-sm leading-relaxed">Qualidade de sono, nutrição e movimento. A base biológica do seu desempenho.</p>
+            </div>
+            <!-- Foco -->
+            <div class="pillar-card p-10 bg-white/5 border border-white/10 rounded-[48px] text-center">
+                <span class="material-symbols-outlined text-blue-500 text-5xl mb-6" style="font-variation-settings:'FILL' 1">center_focus_strong</span>
+                <h3 class="text-xl font-black mb-4">Foco</h3>
+                <p class="text-white/40 text-sm leading-relaxed">Capacidade de Deep Work e controle de distrações. O motor da sua carreira.</p>
+            </div>
+            <!-- Finanças -->
+            <div class="pillar-card p-10 bg-white/5 border border-white/10 rounded-[48px] text-center">
+                <span class="material-symbols-outlined text-teal-600 text-5xl mb-6" style="font-variation-settings:'FILL' 1">account_balance_wallet</span>
+                <h3 class="text-xl font-black mb-4">Finanças</h3>
+                <p class="text-white/40 text-sm leading-relaxed">Gestão consciente de recursos e reservas. O termômetro da sua liberdade.</p>
+            </div>
+            <!-- Social -->
+            <div class="pillar-card p-10 bg-white/5 border border-white/10 rounded-[48px] text-center">
+                <span class="material-symbols-outlined text-violet-500 text-5xl mb-6" style="font-variation-settings:'FILL' 1">diversity_3</span>
+                <h3 class="text-xl font-black mb-4">Social</h3>
+                <p class="text-white/40 text-sm leading-relaxed">Qualidade de conexões profundas. O suporte emocional e networking real.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="preco" class="py-40 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-[42px] font-extrabold tracking-tighter mb-8">Acesso Ilimitado à sua Performance.</h2>
+            <p class="text-charcoal/50 mb-16 text-lg">Um investimento marginal para um controle total sobre o seu destino.</p>
+            
+            <div class="glass max-w-sm mx-auto rounded-[48px] p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8">
+                    <span class="bg-teal-brand/10 text-teal-brand text-[9px] font-black px-4 py-1.5 rounded-full uppercase">Founder Edition</span>
+                </div>
+                <div class="mb-10 text-left">
+                    <h3 class="text-2xl font-black mb-2">Plano Pro</h3>
+                    <p class="text-charcoal/40 text-xs">Assinatura mensal recorrente.</p>
+                </div>
+                <div class="flex items-baseline gap-2 mb-10 text-left">
+                    <span class="text-2xl font-bold">R$</span>
+                    <span class="text-7xl font-black tracking-tighter">19<span class="text-teal-brand">,90</span></span>
+                    <span class="text-charcoal/40 font-bold">/mês</span>
+                </div>
+                <ul class="space-y-5 text-left mb-12">
+                    <li class="flex items-center gap-3 text-sm font-bold text-charcoal/70"><span class="material-symbols-outlined text-teal-brand text-xl">check_circle</span> Dashboards Ilimitados</li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-charcoal/70"><span class="material-symbols-outlined text-teal-brand text-xl">check_circle</span> Projeção de 180 dias</li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-charcoal/70"><span class="material-symbols-outlined text-teal-brand text-xl">check_circle</span> Micro-Quests Semanais</li>
+                    <li class="flex items-center gap-3 text-sm font-bold text-charcoal/70"><span class="material-symbols-outlined text-teal-brand text-xl">check_circle</span> Temas e Badges Pro</li>
+                </ul>
+                <a href="https://nadrjmv.github.io/lifescore" class="block w-full bg-charcoal text-white py-6 rounded-[32px] font-black text-xs uppercase tracking-widest hover:bg-teal-brand transition-colors active:scale-95 shadow-xl shadow-black/10">Assinar LifeScore Pro</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-gray-100 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-center md:text-left">
+                <span class="text-xl font-extrabold tracking-tighter">LifeScore<span class="text-teal-brand text-2xl">.</span></span>
+                <p class="text-[10px] font-black uppercase text-charcoal/30 tracking-[0.2em] mt-2">© 2026 Todos os direitos reservados.</p>
+            </div>
+            <div class="flex gap-10 text-[10px] font-black uppercase tracking-widest text-charcoal/40">
+                <a href="#" class="hover:text-teal-brand">Privacidade</a>
+                <a href="https://wa.me/35988027429/" class="hover:text-teal-brand">Suporte <br><br> (35) 98802-7429</a>
+                <a href="#" class="hover:text-teal-brand">Termos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animação simples de Scroll Reveal para elementos com classe fade-up
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.pillar-card').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
